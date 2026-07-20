@@ -2,7 +2,7 @@ package net.criticalstrategy.natureswaymod.event;
 
 import net.criticalstrategy.natureswaymod.NaturesWayMod;
 import net.criticalstrategy.natureswaymod.attachment.ModDataAttachments;
-import net.criticalstrategy.natureswaymod.harmony.HarmonyManager;
+import net.criticalstrategy.natureswaymod.attachment.ModHarmonyAttachment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -24,7 +25,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import java.util.List;
 
 @EventBusSubscriber(modid = NaturesWayMod.MODID)
-public class PlayerEvents {
+public class ModPlayerEvents {
 
     public static final TagKey<EntityType<?>> HOSTILE_CUSTOM = TagKey.create(
             Registries.ENTITY_TYPE,
@@ -33,11 +34,27 @@ public class PlayerEvents {
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         Player player = event.getEntity();
-        HarmonyManager harmony = player.getData(ModDataAttachments.PLAYER_HARMONY.get());
 
+        // Ensure we are on the server side
+        if (player.level().isClientSide()) return;
+
+        // Get the chunk the player is currently in
+        LevelChunk chunk = player.level().getChunkAt(player.blockPosition());
+
+        // Get the Harmony attachment for the chunk
+        ModHarmonyAttachment harmony = chunk.getData(ModDataAttachments.CHUNK_HARMONY.get());
+
+        if (harmony == null) {
+            player.sendSystemMessage(
+                    net.minecraft.network.chat.Component.literal("This land has no harmony data yet.")
+            );
+            return;
+        }
+
+        // Send the current chunk state to the player
         player.sendSystemMessage(
                 net.minecraft.network.chat.Component.literal(
-                        "Welcome back! Your harmony is: " + harmony.getHarmony()
+                        "The land around you is: " + harmony.currentState.name().toLowerCase()
                 )
         );
     }
@@ -51,71 +68,33 @@ public class PlayerEvents {
         }
 
         LivingEntity victim = event.getEntity();
-        HarmonyManager harmony = player.getData(ModDataAttachments.PLAYER_HARMONY.get());
-
-        // ----- HARMONY GAIN FOR UNDEAD -----
-        if (victim instanceof Mob mob && mob.getType().is(HOSTILE_CUSTOM)) {
-            harmony.modifyHarmony(player, 1);
-        }
-
-        // ----- HARMONY LOSS FOR KILLING LAST COW / PIG / SHEEP -----
-        if (isFarmAnimal(victim)) {
-            Level level = player.level();
-            boolean lastNearby = isLastNearbyOfSameType(victim, level, 32);
-            if (lastNearby) {
-                harmony.modifyHarmony(player, -3);
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onCropHarvest(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
-        Player player = event.getPlayer();
-        if (player == null || player.level().isClientSide()) return;
-
         Level level = player.level();
-        BlockPos pos = event.getPos();
-        BlockState state = event.getState();
 
-        // Which crops count?
-        if (!isCropBlock(state)) return;
+        if (level.isClientSide()) return;
 
-        // CROP CHECK SETTINGS ---
-        int radius = 32; // the area to consider as "the patch"
-        int totalCrops = 0;
-        int cropsLeft = 0;
+        // Identify the chunk where the death occurred
+        LevelChunk chunk = level.getChunkAt(victim.blockPosition());
+        ModHarmonyAttachment harmony = chunk.getData(ModDataAttachments.CHUNK_HARMONY.get());
+        if (harmony == null) return;
 
-        // Search the area around the crop
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        // ----- HOSTILE KILL -----
+        if (victim instanceof Mob mob && mob.getType().is(HOSTILE_CUSTOM)) {
 
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                for (int dy = -1; dy <= 1; dy++) {
-                    cursor.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
-
-                    BlockState other = level.getBlockState(cursor);
-
-                    if (isCropBlock(other)) {
-                        totalCrops++;
-                        // Skip counting the crop being broken
-                        if (!cursor.equals(pos)) {
-                            cropsLeft++;
-                        }
-                    }
-                }
-            }
+            // Record a normal hostile kill (neutral / mildly positive)
+            harmony.recordEnemyKilled(level.getGameTime());
+            chunk.setUnsaved(true);
+            return;
         }
 
-        if (totalCrops < 3) return; // ignore tiny 1–2 crop rings (no penalty)
+        // ----- OVERKILL (last nearby of its kind) -----
+        if (isFarmAnimal(victim)) {
+            boolean lastNearby = isLastNearbyOfSameType(victim, level, 32);
 
-        float percentageLeft = (float) cropsLeft / (float) totalCrops;
-
-        if (percentageLeft < 0.5f) {
-            HarmonyManager harmony = player.getData(ModDataAttachments.PLAYER_HARMONY.get());
-            harmony.modifyHarmony(player, -1);
-            player.sendSystemMessage(
-                    Component.literal("You harvested too aggressively. Harmony -1")
-            );
+            if (lastNearby) {
+                // Record excessive killing
+                harmony.recordOverkill(level.getGameTime());
+                chunk.setUnsaved(true);
+            }
         }
     }
 

@@ -1,0 +1,13 @@
+{
+  "values": {
+    "natureswaymod:braided_sweetgrass": {
+      "chance": 0.9
+    },
+    "natureswaymod:sweetgrass": {
+      "chance": 0.45
+    },
+    "natureswaymod:sweetgrass_seeds": {
+      "chance": 0.25
+    }
+  }
+}

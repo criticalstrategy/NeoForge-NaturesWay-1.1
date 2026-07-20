@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -16,7 +17,7 @@ import net.criticalstrategy.natureswaymod.attachment.ModDataAttachments;
 import java.util.*;
 
 @EventBusSubscriber(modid = NaturesWayMod.MODID)
-public class CropHarvestHandler {
+public class ModCropHarvestHandler {
 
     private static final Map<UUID, HarvestSession> ACTIVE_FIELDS = new HashMap<>();
     private static final long SESSION_DURATION_MS = 30000; // 8 seconds
@@ -66,11 +67,17 @@ public class CropHarvestHandler {
             double ratio = (double) broken / (double) session.total();
 
             if (ratio >= 0.5) {
-                if (!session.penalized) {
-                    var harmony = player.getData(ModDataAttachments.PLAYER_HARMONY.get());
-                    harmony.modifyHarmony(player, -2);
+                if (!session.penalized()) {
 
-                    // Mark the session as penalized
+                    // Identify the chunk where the overharvest occurred
+                    LevelChunk chunk = level.getChunkAt(pos);
+                    var harmony = chunk.getData(ModDataAttachments.CHUNK_HARMONY.get());
+
+                    // Mark the land as harmed
+                    harmony.recordOverharvest(level.getGameTime());
+                    chunk.setUnsaved(true);
+
+                    // Mark the session as penalized so it only happens once
                     HarvestSession updatedSession = new HarvestSession(
                             session.field(),
                             session.total(),

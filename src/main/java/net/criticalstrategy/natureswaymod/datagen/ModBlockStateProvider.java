@@ -2,12 +2,16 @@ package net.criticalstrategy.natureswaymod.datagen;
 
 import net.criticalstrategy.natureswaymod.NaturesWayMod;
 import net.criticalstrategy.natureswaymod.block.ModBlocks;
+import net.criticalstrategy.natureswaymod.block.custom.SweetgrassCropBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -36,6 +40,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         leavesBlock(ModBlocks.MAPLE_LEAVES);
         saplingBlock(ModBlocks.MAPLE_SAPLING);
+
+        makeCrop(((CropBlock) ModBlocks.SWEETGRASS_CROP.get()), "sweetgrass_crop_stage", "sweetgrass_crop_stage");
     }
 
     private void saplingBlock(DeferredBlock<Block> blockRegistryObject) {
@@ -59,5 +65,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void blockItem(DeferredBlock<?> deferredBlock, String appendix) {
         simpleBlockItem(deferredBlock.get(), new ModelFile.UncheckedModelFile("natureswaymod:block/" + deferredBlock.getId().getPath() + appendix));
+    }
+
+    public void makeCrop(CropBlock block, String modelName, String textureName) {
+        Function<BlockState, ConfiguredModel[]> function = state -> states(state, block, modelName, textureName);
+
+        getVariantBuilder(block).forAllStates(function);
+    }
+
+    private ConfiguredModel[] states(BlockState state, CropBlock block, String modelName, String textureName) {
+        ConfiguredModel[] models = new ConfiguredModel[1];
+        models[0] = new ConfiguredModel(models().crop(modelName + state.getValue(((SweetgrassCropBlock) block).getAgeProperty()),
+                ResourceLocation.fromNamespaceAndPath(NaturesWayMod.MODID, "block/" + textureName + state.getValue(((SweetgrassCropBlock) block).getAgeProperty()))).renderType("cutout"));
+
+        return models;
     }
 }

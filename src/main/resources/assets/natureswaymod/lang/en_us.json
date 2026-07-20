@@ -1,6 +1,8 @@
 {
   "item.natureswaymod.sweetgrass": "Sweetgrass",
   "item.natureswaymod.braided_sweetgrass": "Braided Sweetgrass",
+  "item.natureswaymod.sweetgrass_seeds": "Sweetgrass Seeds",
+  "item.natureswaymod.soybean": "Soybean",
 
   "block.natureswaymod.maple_log": "Maple Log",
   "block.natureswaymod.maple_planks": "Maple Planks",
@@ -8,7 +10,9 @@
   "block.natureswaymod.stripped_maple_log": "Stripped Maple Log",
   "block.natureswaymod.stripped_maple_wood": "Stripped Maple Wood",
   "block.natureswaymod.maple_leaves": "Maple Leaves",
-
   "block.natureswaymod.maple_sapling": "Maple Sapling",
+  "block.natureswaymod.sweetgrass_crop": "Sweetgrass Crop",
+  "block.natureswaymod.soybean_crop": "Soybean Crop",
+
   "creative.natureswaymod.naturesway_blocks": "Nature's Way"
 }

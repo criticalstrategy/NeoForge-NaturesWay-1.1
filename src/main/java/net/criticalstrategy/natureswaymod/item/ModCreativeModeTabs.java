@@ -32,8 +32,11 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModBlocks.MAPLE_LEAVES.get());
 
+                        output.accept((ModItems.BRAIDED_SWEETGRASS));
+                        output.accept((ModItems.SWEETGRASS));
+                        output.accept((ModItems.SWEETGRASS_SEEDS));
+                        output.accept((ModItems.SOYBEAN));
                     }).build());
-
 
     public static void register(IEventBus eventBus) {
         CREATIVE_MODE_TAB.register(eventBus);
