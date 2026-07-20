@@ -1,0 +1,8 @@
+// 1.21	2025-12-02T18:19:04.1841616	Loot Tables
+2569cf6244398e9af4b861c80d652ebee8dcffde data/natureswaymod/loot_table/blocks/maple_leaves.json
+6a1c1eab10605d96f7dcd1201cbeb7572c5d1c24 data/natureswaymod/loot_table/blocks/maple_log.json
+4b14ae927d355e037d5b8f0ea4d62ca9a7ad5e1a data/natureswaymod/loot_table/blocks/maple_planks.json
+4f21dd6b444ecf880e5b006da40650caa976c5c5 data/natureswaymod/loot_table/blocks/maple_sapling.json
+d0e8ff579f7c10b08f2c6cfd78dd591ff6cc072d data/natureswaymod/loot_table/blocks/maple_wood.json
+9cd83b085d3d49a38bfe68cf68e609782eec16b5 data/natureswaymod/loot_table/blocks/stripped_maple_log.json
+474cc02ca39c67ee9483c1319a82eb67e054e8cf data/natureswaymod/loot_table/blocks/stripped_maple_wood.json

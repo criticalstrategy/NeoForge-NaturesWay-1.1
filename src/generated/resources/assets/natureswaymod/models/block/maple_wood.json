@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "natureswaymod:block/maple_log",
+    "side": "natureswaymod:block/maple_log"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sweetgrass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "natureswaymod:sweetgrass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "natureswaymod:braided_sweetgrass"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sweetgrass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "natureswaymod:braided_sweetgrass"
+    ]
+  }
+}

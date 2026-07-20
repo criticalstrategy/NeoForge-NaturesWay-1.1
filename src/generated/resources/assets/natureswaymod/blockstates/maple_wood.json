@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "natureswaymod:block/maple_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "natureswaymod:block/maple_wood"
+    },
+    "axis=z": {
+      "model": "natureswaymod:block/maple_wood_horizontal",
+      "x": 90
+    }
+  }
+}
