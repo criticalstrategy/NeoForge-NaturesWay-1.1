@@ -14,6 +14,7 @@ import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.function.Function;
@@ -42,6 +43,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         saplingBlock(ModBlocks.MAPLE_SAPLING);
 
         makeCrop(((CropBlock) ModBlocks.SWEETGRASS_CROP.get()), "sweetgrass_crop_stage", "sweetgrass_crop_stage");
+        makeCrop(((CropBlock) ModBlocks.SOYBEAN_CROP.get()), "soybean_crop_stage", "soybean_crop_stage");
     }
 
     private void saplingBlock(DeferredBlock<Block> blockRegistryObject) {
@@ -74,9 +76,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private ConfiguredModel[] states(BlockState state, CropBlock block, String modelName, String textureName) {
+        IntegerProperty ageProperty = (IntegerProperty) block.getStateDefinition().getProperty("age");
         ConfiguredModel[] models = new ConfiguredModel[1];
-        models[0] = new ConfiguredModel(models().crop(modelName + state.getValue(((SweetgrassCropBlock) block).getAgeProperty()),
-                ResourceLocation.fromNamespaceAndPath(NaturesWayMod.MODID, "block/" + textureName + state.getValue(((SweetgrassCropBlock) block).getAgeProperty()))).renderType("cutout"));
+        models[0] = new ConfiguredModel(models().crop(modelName + state.getValue(ageProperty),
+                ResourceLocation.fromNamespaceAndPath(NaturesWayMod.MODID, "block/" + textureName + state.getValue(ageProperty))).renderType("cutout"));
 
         return models;
     }

@@ -2,6 +2,7 @@ package net.criticalstrategy.natureswaymod.block;
 
 import net.criticalstrategy.natureswaymod.NaturesWayMod;
 import net.criticalstrategy.natureswaymod.block.custom.ModFlammableRotatedPillarBlock;
+import net.criticalstrategy.natureswaymod.block.custom.SoybeanCropBlock;
 import net.criticalstrategy.natureswaymod.block.custom.SweetgrassCropBlock;
 import net.criticalstrategy.natureswaymod.item.ModItems;
 import net.criticalstrategy.natureswaymod.worldgen.tree.ModTreeGrowers;
@@ -34,7 +35,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> SWEETGRASS_CROP = BLOCKS.register("sweetgrass_crop",
             () -> new SweetgrassCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     public static final DeferredBlock<Block> SOYBEAN_CROP = BLOCKS.register("soybean_crop",
-            () -> new SweetgrassCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEETROOTS)));
+            () -> new SoybeanCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEETROOTS)));
 
     public static final DeferredBlock<Block> MAPLE_PLANKS = registerBlock("maple_planks",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)) {

@@ -35,7 +35,7 @@ public class SoybeanCropBlock extends CropBlock {
 
     @Override
     protected ItemLike getBaseSeedId() {
-        return ModItems.SWEETGRASS_SEEDS;
+        return ModItems.SOYBEAN;
     }
 
     @Override

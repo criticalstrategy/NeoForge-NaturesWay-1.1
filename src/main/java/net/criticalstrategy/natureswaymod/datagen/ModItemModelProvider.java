@@ -36,6 +36,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         saplingItem(ModBlocks.MAPLE_SAPLING);
 
         basicItem(ModItems.SWEETGRASS_SEEDS.get());
+        basicItem(ModItems.SOYBEAN.get());
     }
 
     private ItemModelBuilder saplingItem(DeferredBlock<Block> item) {
