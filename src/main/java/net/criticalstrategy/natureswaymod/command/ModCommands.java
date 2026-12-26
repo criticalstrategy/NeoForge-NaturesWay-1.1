@@ -46,6 +46,108 @@ public class ModCommands {
                             sendHarmonyInfo(source, chunk, harmony);
                             return 1;
                         })
+                        .then(Commands.literal("set")
+                                .then(Commands.argument("state", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .executes(context -> {
+                                            CommandSourceStack source = context.getSource();
+                                            if (!(source.getEntity() instanceof ServerPlayer player)) {
+                                                source.sendFailure(Component.literal("This command must be run by a player."));
+                                                return 0;
+                                            }
+                                            
+                                            String stateArg = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "state");
+                                            ModHarmonyAttachment.State newState;
+                                            try {
+                                                newState = ModHarmonyAttachment.State.valueOf(stateArg.toUpperCase());
+                                            } catch (IllegalArgumentException e) {
+                                                source.sendFailure(Component.literal("Invalid state. Must be one of: sacred, flourishing, resting, disturbed, dead"));
+                                                return 0;
+                                            }
+                                            
+                                            LevelChunk chunk = player.level().getChunkAt(player.blockPosition());
+                                            ModHarmonyAttachment harmony = chunk.getData(ModDataAttachments.CHUNK_HARMONY.get());
+                                            harmony.currentState = newState;
+                                            
+                                            // Explicitly set the data again to mark it dirty/trigger sync
+                                            chunk.setData(ModDataAttachments.CHUNK_HARMONY.get(), harmony);
+                                            
+                                            source.sendSuccess(() -> Component.literal("Set chunk harmony state to: " + newState.name()), true);
+                                            return 1;
+                                        })
+                                )
+                        )
+                        .then(Commands.literal("modifier")
+                                .then(Commands.literal("add")
+                                        .then(Commands.argument("mod", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .executes(context -> {
+                                                    CommandSourceStack source = context.getSource();
+                                                    if (!(source.getEntity() instanceof ServerPlayer player)) {
+                                                        source.sendFailure(Component.literal("This command must be run by a player."));
+                                                        return 0;
+                                                    }
+                                                    String mod = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "mod");
+                                                    LevelChunk chunk = player.level().getChunkAt(player.blockPosition());
+                                                    ModHarmonyAttachment harmony = chunk.getData(ModDataAttachments.CHUNK_HARMONY.get());
+                                                    if (harmony == null) return 0;
+                                                    long gameTime = player.level().getGameTime();
+                                                    switch (mod) {
+                                                        case "overkilled" -> harmony.recordEvent("overkilled", gameTime, true, 24000);
+                                                        case "overharvested" -> harmony.recordEvent("overharvested", gameTime, true, 24000);
+                                                        case "rotated" -> harmony.recordEvent("rotated", gameTime, true, 24000);
+                                                        case "planted" -> harmony.recordEvent("planted", gameTime, true, 24000);
+                                                        case "enemyKilled" -> harmony.recordEvent("enemyKilled", gameTime, false, 24000);
+                                                        case "handcrafted" -> harmony.recordEvent("handcrafted", gameTime, false, 24000);
+                                                        case "compostAdded" -> harmony.recordEvent("compostAdded", gameTime, false, 24000);
+                                                        case "cleansed" -> harmony.recordEvent("cleansed", gameTime, false, 24000);
+                                                        default -> {
+                                                            source.sendFailure(Component.literal("Invalid modifier. Options: overkilled, overharvested, rotated, planted, enemyKilled, handcrafted, compostAdded, cleansed"));
+                                                            return 0;
+                                                        }
+                                                    }
+                                                    chunk.setData(ModDataAttachments.CHUNK_HARMONY.get(), harmony);
+                                                    source.sendSuccess(() -> Component.literal("Added modifier: " + mod), true);
+                                                    return 1;
+                                                })
+                                        )
+                                )
+                                .then(Commands.literal("clear")
+                                        .executes(context -> {
+                                            CommandSourceStack source = context.getSource();
+                                            if (!(source.getEntity() instanceof ServerPlayer player)) {
+                                                source.sendFailure(Component.literal("This command must be run by a player."));
+                                                return 0;
+                                            }
+                                            LevelChunk chunk = player.level().getChunkAt(player.blockPosition());
+                                            ModHarmonyAttachment harmony = chunk.getData(ModDataAttachments.CHUNK_HARMONY.get());
+                                            if (harmony != null) {
+                                                harmony.clearModifiers();
+                                                chunk.setData(ModDataAttachments.CHUNK_HARMONY.get(), harmony);
+                                                source.sendSuccess(() -> Component.literal("Cleared all active modifiers."), true);
+                                            }
+                                            return 1;
+                                        })
+                                )
+                        )
+                        .then(Commands.literal("value")
+                                .then(Commands.argument("val", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(-100.0f, 100.0f))
+                                        .executes(context -> {
+                                            CommandSourceStack source = context.getSource();
+                                            if (!(source.getEntity() instanceof ServerPlayer player)) {
+                                                source.sendFailure(Component.literal("This command must be run by a player."));
+                                                return 0;
+                                            }
+                                            float val = com.mojang.brigadier.arguments.FloatArgumentType.getFloat(context, "val");
+                                            LevelChunk chunk = player.level().getChunkAt(player.blockPosition());
+                                            ModHarmonyAttachment harmony = chunk.getData(ModDataAttachments.CHUNK_HARMONY.get());
+                                            if (harmony != null) {
+                                                harmony.progress = val;
+                                                chunk.setData(ModDataAttachments.CHUNK_HARMONY.get(), harmony);
+                                                source.sendSuccess(() -> Component.literal("Set chunk harmony progress to: " + val), true);
+                                            }
+                                            return 1;
+                                        })
+                                )
+                        )
         );
     }
 
@@ -57,41 +159,50 @@ public class ModCommands {
         ModHarmonyChunkTicker.ImpactBreakdown impact = calculateImpact(harmony);
 
         source.sendSystemMessage(Component.literal(
-                "Harmony Report for Chunk " + chunk.getPos()
+                "§6=== Nature's Way: Harmony Telemetry for Chunk " + chunk.getPos() + " ==="
         ));
 
         source.sendSystemMessage(Component.literal(
-                "State: " + harmony.currentState.name()
+                "§eState: §f" + harmony.currentState.name() + " §7(Vulnerability: " + String.format("%.2f", harmony.getDamageVulnerability()) + ", Healing Receptivity: " + String.format("%.2f", harmony.getHealingReceptivity()) + ")"
         ));
 
         source.sendSystemMessage(Component.literal(
-                "Progress: " + String.format("%.2f", harmony.progress)
+                "§eProgress: §f" + String.format("%.1f/100.0 (%.1f%%)", harmony.progress, harmony.progress)
         ));
 
         source.sendSystemMessage(Component.literal(
-                "Resistance: " + String.format("%.2f", harmony.getResistance())
+                "§eBiodiversity Multiplier: §a" + String.format("%.2fx", harmony.biodiversityMultiplier) +
+                (harmony.threeSistersActive ? " §6[Three Sisters Polyculture ACTIVE]" : " §7[Standard]")
+        ));
+
+        long gameTime = source.getLevel().getGameTime();
+        long ticksSinceReciprocity = gameTime - harmony.lastReciprocityTime;
+        source.sendSystemMessage(Component.literal(
+                "§eHuman Reciprocity: §f" + (harmony.lastReciprocityTime == 0 ? "None Recorded" : (ticksSinceReciprocity / 20) + "s ago") +
+                (ticksSinceReciprocity > 24000 ? " §c(Neglect Drift Active)" : " §a(Attuned)")
         ));
 
         source.sendSystemMessage(Component.literal(
-                "Active Modifiers:"
+                "§eActive Memory Events (" + harmony.activeEvents.size() + " active):"
         ));
 
-        if (impact.contributions().isEmpty()) {
+        if (harmony.activeEvents.isEmpty()) {
             source.sendSystemMessage(Component.literal(
-                    "  (none)"
+                    "  §7(No recent disturbances or honorable actions)"
             ));
         } else {
             for (Map.Entry<String, Float> entry : impact.contributions().entrySet()) {
+                String color = entry.getValue() >= 0 ? "§a" : "§c";
                 source.sendSystemMessage(Component.literal(
-                        "  • " + entry.getKey() + ": " +
-                                String.format("%+.3f", entry.getValue())
+                        "  • " + entry.getKey() + ": " + color +
+                                String.format("%+.6f", entry.getValue())
                 ));
             }
         }
 
         source.sendSystemMessage(Component.literal(
-                "Net Impact per Harmony Tick: " +
-                        String.format("%+.3f", impact.netImpact())
+                "§6Net Impact per Tick: §f" +
+                        String.format("%+.6f", impact.netImpact())
         ));
     }
 }

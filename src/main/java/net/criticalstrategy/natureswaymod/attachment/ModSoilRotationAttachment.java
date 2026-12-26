@@ -1,6 +1,7 @@
 package net.criticalstrategy.natureswaymod.attachment;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
@@ -29,10 +30,16 @@ public class ModSoilRotationAttachment {
     public static class BlockSoilData {
         private boolean rotated;
         private String lastCropType;
+        private float vitality;
+        private String lastOffering;
+        private int offeringCount;
 
-        public BlockSoilData(boolean rotated, String lastCropType) {
+        public BlockSoilData(boolean rotated, String lastCropType, float vitality, String lastOffering, int offeringCount) {
             this.rotated = rotated;
             this.lastCropType = lastCropType;
+            this.vitality = vitality;
+            this.lastOffering = lastOffering;
+            this.offeringCount = offeringCount;
         }
 
         public boolean isRotated() {
@@ -50,11 +57,38 @@ public class ModSoilRotationAttachment {
         public void setLastCropType(String lastCropType) {
             this.lastCropType = lastCropType;
         }
+        
+        public float getVitality() {
+            return vitality;
+        }
+        
+        public void setVitality(float vitality) {
+            this.vitality = Math.max(0, Math.min(100f, vitality));
+        }
+
+        public String getLastOffering() {
+            return lastOffering;
+        }
+
+        public void setLastOffering(String lastOffering) {
+            this.lastOffering = lastOffering;
+        }
+
+        public int getOfferingCount() {
+            return offeringCount;
+        }
+
+        public void setOfferingCount(int offeringCount) {
+            this.offeringCount = offeringCount;
+        }
 
         public static final Codec<BlockSoilData> CODEC = RecordCodecBuilder.create(instance ->
                 instance.group(
                         Codec.BOOL.fieldOf("rotated").forGetter(BlockSoilData::isRotated),
-                        Codec.STRING.fieldOf("lastCropType").forGetter(BlockSoilData::getLastCropType)
+                        Codec.STRING.optionalFieldOf("lastCropType", "").forGetter(BlockSoilData::getLastCropType),
+                        Codec.FLOAT.optionalFieldOf("vitality", 100f).forGetter(BlockSoilData::getVitality),
+                        Codec.STRING.optionalFieldOf("lastOffering", "").forGetter(BlockSoilData::getLastOffering),
+                        Codec.INT.optionalFieldOf("offeringCount", 0).forGetter(BlockSoilData::getOfferingCount)
                 ).apply(instance, BlockSoilData::new)
         );
     }
@@ -67,10 +101,13 @@ public class ModSoilRotationAttachment {
     }
 
     // Codec for the full attachment
-    public static final Codec<ModSoilRotationAttachment> CODEC = RecordCodecBuilder.create(instance ->
+    public static final MapCodec<ModSoilRotationAttachment> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Codec.unboundedMap(
-                            BlockPos.CODEC,
+                            Codec.STRING.xmap(
+                                    s -> BlockPos.of(Long.parseLong(s)),
+                                    pos -> String.valueOf(pos.asLong())
+                            ),
                             BlockSoilData.CODEC
                     ).fieldOf("blockDataMap").forGetter(att -> att.blockDataMap)
             ).apply(instance, map -> {

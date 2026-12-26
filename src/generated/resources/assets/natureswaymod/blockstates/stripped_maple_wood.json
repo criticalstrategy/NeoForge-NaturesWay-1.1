@@ -1,7 +1,7 @@
 {
   "variants": {
     "axis=x": {
-      "model": "natureswaymod:block/stripped_maple_wood_horizontal",
+      "model": "natureswaymod:block/stripped_maple_wood",
       "x": 90,
       "y": 90
     },
@@ -9,7 +9,7 @@
       "model": "natureswaymod:block/stripped_maple_wood"
     },
     "axis=z": {
-      "model": "natureswaymod:block/stripped_maple_wood_horizontal",
+      "model": "natureswaymod:block/stripped_maple_wood",
       "x": 90
     }
   }

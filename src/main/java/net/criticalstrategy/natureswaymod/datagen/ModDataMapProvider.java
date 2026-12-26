@@ -16,7 +16,7 @@ public class ModDataMapProvider extends DataMapProvider {
     }
 
     @Override
-    protected void gather() {
+    protected void gather(HolderLookup.Provider provider) {
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(ModItems.SWEETGRASS_SEEDS.getId(), new Compostable(0.25f), false)
                 .add(ModItems.SWEETGRASS.getId(), new Compostable(0.45f), false)

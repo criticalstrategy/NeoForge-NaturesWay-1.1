@@ -15,11 +15,17 @@ public class CraftingProgress {
         public final ItemStack stack;
         public final int progress;
         public final int duration;
+        public final String label;
 
         public HoldProgress(ItemStack stack, int progress, int duration) {
+            this(stack, progress, duration, "Braiding Sweetgrass...");
+        }
+
+        public HoldProgress(ItemStack stack, int progress, int duration, String label) {
             this.stack = stack;
             this.progress = progress;
             this.duration = duration;
+            this.label = label;
         }
     }
 }

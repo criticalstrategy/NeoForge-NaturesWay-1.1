@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_braided_sweetgrass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "natureswaymod:braided_sweetgrass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "natureswaymod:mycorrhizal_lens"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_braided_sweetgrass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "natureswaymod:mycorrhizal_lens"
+    ]
+  }
+}

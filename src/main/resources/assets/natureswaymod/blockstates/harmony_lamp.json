@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "harmony_state=0": {
+      "model": "natureswaymod:block/harmony_lamp_negative"
+    },
+    "harmony_state=1": {
+      "model": "natureswaymod:block/harmony_lamp_negative"
+    },
+    "harmony_state=2": {
+      "model": "natureswaymod:block/harmony_lamp_neutral"
+    },
+    "harmony_state=3": {
+      "model": "natureswaymod:block/harmony_lamp_positive"
+    },
+    "harmony_state=4": {
+      "model": "natureswaymod:block/harmony_lamp_positive"
+    }
+  }
+}

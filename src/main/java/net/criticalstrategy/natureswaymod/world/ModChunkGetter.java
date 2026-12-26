@@ -8,11 +8,12 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 @EventBusSubscriber(modid = NaturesWayMod.MODID)
 public class ModChunkGetter {
 
-    private static final Set<LevelChunk> ACTIVE_CHUNKS = new HashSet<>();
+    private static final Set<LevelChunk> ACTIVE_CHUNKS = ConcurrentHashMap.newKeySet();
 
     @SubscribeEvent
     public static void onChunkLoad(ChunkEvent.Load event) {

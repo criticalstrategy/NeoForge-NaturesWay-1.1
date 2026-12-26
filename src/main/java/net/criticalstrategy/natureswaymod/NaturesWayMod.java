@@ -32,6 +32,7 @@ public class NaturesWayMod {
         ModCreativeModeTabs.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        net.criticalstrategy.natureswaymod.block.entity.ModBlockEntities.register(modEventBus);
 
         ModDataAttachments.ATTACHMENT_TYPES.register(modEventBus);
 

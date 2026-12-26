@@ -4,18 +4,16 @@ import net.criticalstrategy.natureswaymod.NaturesWayMod;
 import net.criticalstrategy.natureswaymod.block.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import org.jetbrains.annotations.Nullable;
+import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModItemTagProvider extends ItemTagsProvider {
+public class ModItemTagProvider extends BlockTagCopyingItemTagProvider {
     public ModItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-                              CompletableFuture<TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper) {
-        super(output, lookupProvider, blockTags, NaturesWayMod.MODID, existingFileHelper);
+                              CompletableFuture<TagLookup<Block>> blockTags) {
+        super(output, lookupProvider, blockTags, NaturesWayMod.MODID);
     }
 
     @Override

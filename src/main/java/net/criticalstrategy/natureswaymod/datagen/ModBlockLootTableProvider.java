@@ -3,7 +3,7 @@ package net.criticalstrategy.natureswaymod.datagen;
 import net.criticalstrategy.natureswaymod.block.ModBlocks;
 import net.criticalstrategy.natureswaymod.block.custom.SweetgrassCropBlock;
 import net.criticalstrategy.natureswaymod.item.ModItems;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +30,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.STRIPPED_MAPLE_WOOD.get());
         this.dropSelf(ModBlocks.MAPLE_PLANKS.get());
         this.dropSelf(ModBlocks.MAPLE_SAPLING.get());
+        this.dropSelf(ModBlocks.HARMONY_LAMP.get());
 
         this.add(ModBlocks.MAPLE_LEAVES.get(), block ->
                 createLeavesDrops(block, ModBlocks.MAPLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));

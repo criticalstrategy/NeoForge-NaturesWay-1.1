@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:brown_mushroom",
+    "C": "minecraft:crimson_fungus",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:red_mushroom",
+    "S": "natureswaymod:braided_sweetgrass",
+    "W": "minecraft:warped_fungus"
+  },
+  "pattern": [
+    "RSB",
+    "SGS",
+    "CSW"
+  ],
+  "result": {
+    "id": "natureswaymod:mycorrhizal_lens"
+  }
+}
