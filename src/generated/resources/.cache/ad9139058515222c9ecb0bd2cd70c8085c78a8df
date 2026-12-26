@@ -1,5 +1,5 @@
-// 26.1.2	2026-08-01T19:32:42.6077204	Model Definitions - natureswaymod
-bbe1f09d0215a0a943a129d4de0fb9dfd56e7080 assets/natureswaymod/blockstates/harmony_lamp.json
+// 26.1.2	2026-12-25T22:47:28.9921099	Model Definitions - natureswaymod
+a822d16743fcd2d3a3bcf53388ec60fa2880a7c0 assets/natureswaymod/blockstates/harmony_lamp.json
 eab1c75f7c80f6e0b7133067926ea4f3d0f83d2f assets/natureswaymod/blockstates/maple_leaves.json
 dbf271c7a6ccceccf2aea5173433958deeadaf9a assets/natureswaymod/blockstates/maple_log.json
 956caac5d05fe0d2d9bd3dcf381575d1589c8617 assets/natureswaymod/blockstates/maple_planks.json
@@ -10,7 +10,7 @@ ad61d4161cc6b2e62b08b752624cfb7c5201d5c1 assets/natureswaymod/blockstates/stripp
 5966be7d496b9e8dad900371d13c283785d36f84 assets/natureswaymod/blockstates/stripped_maple_wood.json
 c5aecc939e2d26faabc39da0fcf25ea817e90124 assets/natureswaymod/blockstates/sweetgrass_crop.json
 62ce0634871278c0fdb2e86877d00987bca2ce64 assets/natureswaymod/items/braided_sweetgrass.json
-f637a7c6c6df95d94e1c45f5947ffdb521abf8b5 assets/natureswaymod/items/harmony_lamp.json
+373d92f47e86fe049ff600ce2502e96d6427709d assets/natureswaymod/items/harmony_lamp.json
 d45db44bb419a240f63fc4daf917bed41bebde07 assets/natureswaymod/items/maple_leaves.json
 b1cf6ee2fffef9346cc1a8c74c4523b0a2870077 assets/natureswaymod/items/maple_log.json
 bcb048f139a8f71a76d1ab1b3ea193001b3ba836 assets/natureswaymod/items/maple_planks.json
@@ -23,7 +23,9 @@ bcb048f139a8f71a76d1ab1b3ea193001b3ba836 assets/natureswaymod/items/maple_planks
 bd2b7ceeb7e8da708a3e902697a0e6394787bb5a assets/natureswaymod/items/stripped_maple_wood.json
 e317cfd9b8a654950990e82e8b3dbe60a93629b8 assets/natureswaymod/items/sweetgrass.json
 5a77e5deaade3dacf515104a44d9de9eed8c78a5 assets/natureswaymod/items/sweetgrass_seeds.json
-ed569ef94339c72498a6e2ff644e9c6f7b2d54a8 assets/natureswaymod/models/block/harmony_lamp.json
+1c22cbc9d64336e389d582480532600a3c879ae4 assets/natureswaymod/models/block/harmony_lamp_negative.json
+8e9b4fc5988da94294fbf5e1c8a95c97a1bf1b27 assets/natureswaymod/models/block/harmony_lamp_neutral.json
+25f0a781a7ae07533e4e484b9ebea0cf1c62b533 assets/natureswaymod/models/block/harmony_lamp_positive.json
 f18def26f232288b10df380a224ce4e79c7af483 assets/natureswaymod/models/block/maple_leaves.json
 37148e25e981e4680af85c6aee3616196080d26f assets/natureswaymod/models/block/maple_log.json
 50623f8f4e5de7a9d157e8fb5db48c0cfb97e50a assets/natureswaymod/models/block/maple_planks.json
